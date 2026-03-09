@@ -1,0 +1,895 @@
+:host {
+    display: block;
+    height: 100%;
+    background: #1e293b;
+    /* Slate 800 */
+    color: white;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 16px 24px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.rate-input-container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.rate-input {
+    background: transparent;
+    border: none;
+    color: #fbbf24;
+    /* Amber */
+    width: 50px;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: 'Courier Prime', monospace;
+    text-align: right;
+    outline: none;
+    padding: 0 4px;
+}
+
+/* Remove number spinner arrows */
+.rate-input::-webkit-outer-spin-button,
+.rate-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.currency-symbol,
+.unit-text {
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+/* Tabs Styling */
+::ng-deep .mat-mdc-tab-group {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+::ng-deep .mat-mdc-tab-body-wrapper {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+::ng-deep .mat-mdc-tab-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+::ng-deep .mat-mdc-tab-body-content {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    /* Let the tab body content handle scrolling if needed, or disable it if we scroll internally */
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Force Tab Header Colors for Dark Mode */
+::ng-deep .mat-mdc-tab-label-container {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+::ng-deep .mat-mdc-tab .mdc-tab__text-label {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+::ng-deep .mat-mdc-tab--active .mdc-tab__text-label {
+    color: #fbbf24 !important;
+    /* Amber for active */
+    font-weight: bold;
+}
+
+::ng-deep .mat-mdc-tab-indicator__content--underline {
+    border-color: #fbbf24 !important;
+}
+
+.tab-content {
+    padding: 24px;
+    padding-bottom: 80px;
+    /* Extra padding at bottom to ensure visibility */
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.status-section {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+.status-section.free {
+    border-color: #10b981;
+    color: #10b981;
+}
+
+.status-section.running {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.status-section.paused {
+    border-color: #fbbf24;
+    color: #fbbf24;
+}
+
+.status-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+.action-btn {
+    width: 100%;
+    height: 56px;
+    font-size: 1.1rem;
+}
+
+.bill-summary {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.bill-summary h3 {
+    margin-top: 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+    padding-bottom: 8px;
+}
+
+.bill-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.gst-toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+/* Order List */
+.order-list {
+    margin-top: 16px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.order-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-name {
+    font-weight: 500;
+}
+
+.order-price {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.empty-text {
+    opacity: 0.5;
+    font-style: italic;
+}
+
+/* FIX: Order Action Buttons Visibility*/
+.order-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.order-actions button {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.order-actions mat-icon {
+    color: #fbbf24 !important;
+    /* Amber for high visibility */
+}
+
+/* Search Bar */
+.search-bar {
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 24px;
+    margin-bottom: 16px;
+}
+
+.search-bar mat-icon {
+    color: rgba(255, 255, 255, 0.5);
+    margin-right: 8px;
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    color: white;
+    flex: 1;
+    outline: none;
+    font-size: 1rem;
+}
+
+.search-empty {
+    text-align: center;
+    margin-top: 32px;
+}
+
+/* Menu List Styles with Forced Colors */
+.menu-list mat-list-item {
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Force Text Colors in List */
+::ng-deep .menu-list .mat-mdc-list-item-title,
+::ng-deep .menu-list .mdc-list-item__primary-text {
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    font-size: 1rem !important;
+}
+
+::ng-deep .menu-list .mdc-list-item__secondary-text,
+::ng-deep .menu-list .mat-mdc-list-item-line {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Add Button Style */
+::ng-deep .menu-list button[mat-icon-button] {
+    color: #10b981 !important;
+    /* Emerald 500 */
+}
+
+::ng-deep .menu-list button[mat-icon-button]:hover {
+    background: rgba(16, 185, 129, 0.2);
+}
+
+/* CSS for Table Details */
+.panel-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #1e1e24;
+    /* Darker panel background */
+    color: white;
+}
+
+.start-time-badge {
+    margin-top: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9em;
+    color: #ccc;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.start-time-badge mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    margin-bottom: 4px;
+    margin-right: 0;
+}
+
+.full-date {
+    font-size: 0.75em;
+    opacity: 0.7;
+    margin-top: 2px;
+}
+
+/* RECEIPT VIEW */
+.receipt-view {
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    /* Scroll everything including buttons */
+    box-sizing: border-box;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+}
+
+.duration-badge {
+    display: inline-block;
+    background: #3b82f6;
+    /* Blue 500 */
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.receipt-body {
+    background: white;
+    color: black;
+    padding: 24px;
+    border-radius: 4px;
+    font-family: 'Courier Prime', monospace;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    /* Remove flex restrictions */
+    margin-bottom: 24px;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.receipt-divider {
+    border-top: 1px dashed #ccc;
+    margin: 12px 0;
+}
+
+.receipt-row.total {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.receipt-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    padding-bottom: 24px;
+    /* Extra padding at bottom */
+    flex-shrink: 0;
+}
+
+.receipt-actions button {
+    opacity: 1;
+    /* Fix opacity */
+    min-width: 120px;
+    height: 48px;
+    /* Larger hit area */
+}
+
+/* Rate Control */
+.rate-control-section {
+    padding: 16px;
+    background: #1e293b;
+    margin-bottom: 2px;
+}
+
+.rate-control-section label {
+    display: block;
+    color: #94a3b8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+}
+
+.rate-input {
+    width: 100%;
+    padding: 10px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.rate-note {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 6px;
+    font-style: italic;
+}
+
+/* Customer Section Styles */
+.customer-section {
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    color: #333;
+    /* Ensure text is visible on light bg */
+}
+
+.customer-section label {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+    color: #888;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.search-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-input-group input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    outline: none;
+    color: #333;
+}
+
+.search-results {
+    margin-top: 8px;
+    background: white;
+    border: 1px solid #eee;
+    max-height: 150px;
+    overflow-y: auto;
+    border-radius: 4px;
+    z-index: 10;
+    position: relative;
+}
+
+.customer-item {
+    padding: 8px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+}
+
+.customer-item:hover {
+    background: #f5f5f5;
+}
+
+.customer-item .cust-name {
+    font-weight: 500;
+    color: #333;
+}
+
+.customer-item .cust-phone {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.selected-customer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #e3f2fd;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.cust-icon {
+    color: #1976d2;
+}
+
+.cust-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cust-details .name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cust-details .name {
+    font-weight: bold;
+    color: #1976d2;
+}
+
+.vip-badge {
+    background: #FFD700;
+    /* Gold */
+    color: #000;
+    font-size: 0.7em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.cust-details .phone {
+    font-size: 0.85em;
+    color: #555;
+    margin-top: 2px;
+}
+
+.new-customer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.new-customer-form input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #333;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Payment Method Styles */
+.payment-method-section {
+    margin-top: 16px;
+}
+
+.payment-method-section h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: #888;
+}
+
+.payment-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pm-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #eee;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 60px;
+}
+
+.pm-btn mat-icon {
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+}
+
+.pm-btn:hover {
+    background: #333;
+}
+
+.pm-btn.selected {
+    background: #3f51b5;
+    border-color: #3f51b5;
+    color: white;
+}
+
+.pm-btn.selected mat-icon {
+    color: white;
+}
+
+/* Pause Badge */
+.paused-badge {
+    margin-top: 10px;
+    background: rgba(251, 191, 36, 0.2);
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.9em;
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Action Buttons Grid */
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.start-btn {
+    grid-column: 1 / -1;
+}
+
+.pause-btn,
+.resume-btn {
+    grid-column: 1 / 2;
+}
+
+.stop-btn {
+    grid-column: 2 / 3;
+}
+
+/* Customer Stats */
+.cust-stats {
+    display: flex;
+    gap: 12px;
+    font-size: 0.8em;
+    color: #444;
+    margin-top: 2px;
+}
+
+.cust-stats span {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.cust-stats mat-icon {
+    font-size: 14px;
+    height: 14px;
+    width: 14px;
+}
+
+/* Loyalty Alert */
+.loyalty-alert {
+    background: #e0f2f1;
+    color: #00695c;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 0.9em;
+    border: 1px dashed #00897b;
+}
+
+.loyalty-alert mat-icon {
+    color: #00897b;
+}
+
+/* Rewards Section */
+.rewards-section {
+    margin: 12px 0;
+}
+
+.rewards-section .section-title {
+    font-size: 0.85em;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+.reward-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.reward-item:hover {
+    background: #eee;
+}
+
+.reward-item.selected {
+    background: #e3f2fd;
+    border-color: #2196f3;
+    color: #1976d2;
+}
+
+.reward-item mat-icon {
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+}
+
+.discount-row {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+/* Editable Inputs */
+.edit-price-input {
+    width: 80px;
+    padding: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: right;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 1rem;
+    color: black;
+}
+
+.edit-row {
+    display: flex;
+    align-items: center;
+
+    /* PS5 Settings */
+    .ps5-settings {
+        margin-bottom: 20px;
+    }
+
+    .ps5-settings label {
+        display: block;
+        color: #94a3b8;
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: 0.05em;
+    }
+
+    .player-toggle {
+        display: flex;
+        gap: 12px;
+    }
+
+    .player-toggle button {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: rgba(255, 255, 255, 0.6);
+        transition: all 0.2s ease;
+    }
+
+    .player-toggle button:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .player-toggle button.active {
+        background-color: #3b82f6 !important;
+        /* Blue 500 */
+        color: white !important;
+        border-color: #3b82f6 !important;
+        font-weight: bold;
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+    }
+
+    /* Dynamic Rate Badge */
+    .dynamic-rate-badge {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 6px;
+    }
+
+    .dynamic-rate-badge mat-icon {
+        color: #fbbf24;
+    }
+
+    .dynamic-rate-badge span {
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    .rate-preview {
+        margin-left: auto;
+        background: rgba(251, 191, 36, 0.2);
+        color: #fbbf24;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: bold;
+    }
+
+    .rate-display {
+        color: #fbbf24;
+        font-size: 1.2rem;
+        font-weight: bold;
+        font-family: 'Courier Prime', monospace;
+        padding: 6px;
+    }
+}
+
+.edit-price-input-small {
+    width: 60px;
+    padding: 2px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    text-align: right;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: black;
+}
+
+.order-name-edit {
+    flex: 1;
+}

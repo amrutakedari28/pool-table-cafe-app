@@ -1,0 +1,175 @@
+<h2 mat-dialog-title>Final Bill: {{ table.name }}</h2>
+
+<mat-dialog-content class="bill-content">
+
+    <!-- HEADER SUMMARY -->
+    <div class="summary-header">
+        <div class="summary-item">
+            <span class="label">Date</span>
+            <span class="value">{{ finalBill?.startTime | date:'mediumDate' }}</span>
+        </div>
+        <div class="summary-item">
+            <span class="label">Duration</span>
+            <div class="duration-badge">{{ finalBill?.durationMinutes }} mins</div>
+        </div>
+        <div class="summary-item">
+            <span class="label">Status</span>
+            <span class="status-text running">LIVE SESSION</span>
+        </div>
+    </div>
+
+    <div class="receipt-divider"></div>
+
+    <!-- 1. TABLE BILLING -->
+    <div class="bill-section">
+        <div class="section-title">Table Billing</div>
+        <div class="receipt-row sub-row">
+            <span>Time Cost</span>
+            <input type="number" [ngModel]="manualTableFee !== null ? manualTableFee : finalBill?.timeCost"
+                (ngModelChange)="manualTableFee = $event; calculateBill()" class="edit-price-input" placeholder="Fee">
+        </div>
+        <div class="time-range-summary">
+            {{ finalBill?.startTime | date:'shortTime' }} - {{ finalBill?.endTime | date:'shortTime' }}
+        </div>
+    </div>
+
+    <div class="receipt-divider"></div>
+
+    <!-- 2. CAFE ITEMS -->
+    <div class="bill-section" *ngIf="currentOrders.length > 0">
+        <div class="section-title">Cafe Items</div>
+        <div class="receipt-row sub-row" *ngFor="let order of currentOrders">
+            <span class="order-name-edit">{{ order.menuItem.name }} (x{{ order.quantity }})</span>
+            <div class="edit-row">
+                <span>@</span>
+                <input type="number" [(ngModel)]="order.price" (ngModelChange)="calculateBill()"
+                    class="edit-price-input-small">
+                <span>= ₹{{ order.price * order.quantity }}</span>
+            </div>
+        </div>
+        <div class="receipt-row total-row-small">
+            <span>Total F&B</span>
+            <span>₹{{ finalBill?.orderTotal }}</span>
+        </div>
+    </div>
+
+    <div class="receipt-divider"></div>
+
+    <!-- 3. SUMMARY & TOTALS -->
+    <div class="bill-section">
+        <div class="receipt-row">
+            <span>Subtotal</span>
+            <span>₹{{ finalBill?.subTotal }}</span>
+        </div>
+
+        <!-- GST Toggle -->
+        <div class="gst-toggle-row">
+            <span>Add GST (18%)</span>
+            <mat-slide-toggle [(ngModel)]="isGstEnabled" (change)="calculateBill()"></mat-slide-toggle>
+        </div>
+        <div class="receipt-row" *ngIf="isGstEnabled">
+            <span>GST Amount</span>
+            <span>₹{{ finalBill?.gstAmount }}</span>
+        </div>
+
+        <!-- LOYALTY -->
+        <div class="loyalty-section" *ngIf="selectedCustomer">
+            <div class="section-title">Loyalty & Discounts</div>
+
+            <!-- Available Reward -->
+            <div class="reward-options" *ngIf="availableRewards.length > 0">
+                <div class="reward-item" [class.selected]="selectedReward === availableRewards[0]"
+                    (click)="toggleReward(availableRewards[0])">
+                    <mat-icon>stars</mat-icon>
+                    <span>{{ availableRewards[0].description }}</span>
+                </div>
+            </div>
+
+            <!-- Manual Percentage Discounts -->
+            <div class="manual-discount-row">
+                <div class="discount-input-group">
+                    <label>Table Discount (%)</label>
+                    <input type="number" [(ngModel)]="tableDiscountPercent" (ngModelChange)="calculateBill()"
+                        placeholder="%" min="0" max="100">
+                </div>
+                <div class="discount-input-group">
+                    <label>Cafe Discount (%)</label>
+                    <input type="number" [(ngModel)]="cafeDiscountPercent" (ngModelChange)="calculateBill()"
+                        placeholder="%" min="0" max="100">
+                </div>
+            </div>
+
+            <!-- Detailed Discount Breakdowns -->
+            <div class="receipt-row discount-row" *ngIf="tableDiscountAmount > 0">
+                <span>Table Discount</span>
+                <span>- ₹{{ tableDiscountAmount }}</span>
+            </div>
+            <div class="receipt-row discount-row" *ngIf="cafeDiscountAmount > 0">
+                <span>Cafe Discount</span>
+                <span>- ₹{{ cafeDiscountAmount }}</span>
+            </div>
+
+            <!-- Total Discount if combined (e.g., includes loyalty or just to sum) -->
+            <div class="receipt-row discount-row total-discount"
+                *ngIf="discountAmount > 0 && (tableDiscountAmount > 0 && cafeDiscountAmount > 0)">
+                <span><strong>Total Discount</strong></span>
+                <span><strong>- ₹{{ discountAmount }}</strong></span>
+            </div>
+        </div>
+
+        <div class="receipt-divider"></div>
+
+        <div class="receipt-row total">
+            <span>GRAND TOTAL</span>
+            <span>₹{{ finalBill?.grandTotal }}</span>
+        </div>
+    </div>
+
+    <!-- 4. PAYMENT METHOD -->
+    <div class="payment-method-section">
+        <h4>Payment Method</h4>
+        <div class="payment-options">
+            <div class="pm-btn" [class.selected]="selectedPaymentMethod === 'cash'"
+                (click)="selectedPaymentMethod = 'cash'">
+                <mat-icon>monetization_on</mat-icon> Cash
+            </div>
+            <div class="pm-btn" [class.selected]="selectedPaymentMethod === 'upi'"
+                (click)="selectedPaymentMethod = 'upi'">
+                <mat-icon>qr_code</mat-icon> UPI
+            </div>
+            <div class="pm-btn" [class.selected]="selectedPaymentMethod === 'card'"
+                (click)="selectedPaymentMethod = 'card'">
+                <mat-icon>credit_card</mat-icon> Card
+            </div>
+            <div class="pm-btn" [class.selected]="selectedPaymentMethod === 'pay_later'"
+                (click)="selectedPaymentMethod = 'pay_later'">
+                <mat-icon>history</mat-icon> Pay Later
+            </div>
+        </div>
+    </div>
+
+    <div class="receipt-divider"></div>
+
+<!-- BILL COMMENT -->
+<div class="bill-section">
+    <div class="section-title">Comment / Notes</div>
+
+    <textarea
+        [(ngModel)]="billComment"
+        placeholder="Add note for this bill (optional)..."
+        rows="3"
+        class="bill-comment-box">
+    </textarea>
+</div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-stroked-button color="primary" (click)="printBill()">
+        <mat-icon>print</mat-icon> Print
+    </button>
+    <span class="spacer"></span>
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-flat-button color="warn" class="pay-btn" (click)="completeCheckout()">
+        COMPLETE PAYMENT
+    </button>
+</mat-dialog-actions>

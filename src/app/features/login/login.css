@@ -1,0 +1,103 @@
+.login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('https://images.unsplash.com/photo-1575361204480-aadea25e6e68?q=80&w=2071&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.85);
+    /* Dark blue overlay */
+    z-index: 1;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    z-index: 2;
+    background: rgba(30, 41, 59, 0.95);
+    color: white;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 32px;
+}
+
+.logo-section {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.logo-icon mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+p {
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+.full-width {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+/* Override Input Styles for Dark Theme */
+::ng-deep .mat-mdc-form-field-input-control {
+    color: white !important;
+}
+
+::ng-deep .mat-mdc-form-field .mat-mdc-floating-label {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+::ng-deep .mat-mdc-form-field-icon-suffix {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.login-btn {
+    width: 100%;
+    height: 48px;
+    font-size: 1.1rem;
+    margin-top: 8px;
+    background: linear-gradient(90deg, #2563eb, #1d4ed8);
+}
+
+.error-msg {
+    color: #ef4444;
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    background: rgba(239, 68, 68, 0.1);
+    padding: 8px;
+    border-radius: 4px;
+}

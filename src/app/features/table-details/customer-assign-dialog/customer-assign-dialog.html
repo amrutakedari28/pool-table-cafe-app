@@ -1,0 +1,60 @@
+<h2 mat-dialog-title>Assign Customer</h2>
+
+<mat-dialog-content>
+    <!-- View Mode: Search -->
+    <div class="customer-search" *ngIf="!isAddingNewCustomer">
+        <div class="search-input-group">
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Search Mode</mat-label>
+                <input matInput placeholder="Search Name or Phone" [ngModel]="customerSearchQuery"
+                    (ngModelChange)="onSearchInput($event)" autoFocus>
+                <mat-icon matSuffix>search</mat-icon>
+            </mat-form-field>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-container" *ngIf="isLoading" style="display: flex; justify-content: center; padding: 20px;">
+            <mat-spinner diameter="30"></mat-spinner>
+        </div>
+
+        <div class="search-results" *ngIf="!isLoading && foundCustomers.length > 0">
+            <div class="customer-item" *ngFor="let cust of foundCustomers" (click)="selectCustomer(cust)">
+                <div class="cust-info">
+                    <span class="cust-name">{{ cust.name }}</span>
+                    <span class="cust-phone">{{ cust.whatsapp }}</span>
+                </div>
+                <mat-icon>chevron_right</mat-icon>
+            </div>
+        </div>
+
+        <div class="no-results" *ngIf="customerSearchQuery.length > 0 && foundCustomers.length === 0 && !isLoading">
+            <p>No customer found.</p>
+            <button mat-flat-button color="primary" (click)="enableNewCustomerMode()">
+                <mat-icon>person_add</mat-icon> Create New Customer
+            </button>
+        </div>
+    </div>
+
+    <!-- View Mode: Add New Customer -->
+    <div class="new-customer-form" *ngIf="isAddingNewCustomer">
+        <h3>New Customer Details</h3>
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Name</mat-label>
+            <input matInput [(ngModel)]="newCustomerName" placeholder="Enter Name">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Phone Number</mat-label>
+            <input matInput type="tel" [(ngModel)]="newCustomerPhone" placeholder="Enter Phone">
+        </mat-form-field>
+
+        <div class="form-actions">
+            <button mat-button (click)="cancelNewCustomer()">Back</button>
+            <button mat-flat-button color="primary" (click)="saveNewCustomer()">Save & Assign</button>
+        </div>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" *ngIf="!isAddingNewCustomer">
+    <button mat-button mat-dialog-close>Cancel</button>
+</mat-dialog-actions>

@@ -1,0 +1,217 @@
+<div class="panel-container" *ngIf="table">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-info">
+            <h2>{{ table.name }}</h2>
+        </div>
+        <div class="header-actions">
+            <button mat-icon-button (click)="openMoveTableDialog()"
+                *ngIf="table.status === 'running' || table.status === 'paused'" matTooltip="Move Table">
+                <mat-icon>compare_arrows</mat-icon>
+            </button>
+            <button mat-icon-button (click)="closePanel.emit()">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN VIEW (Tabs) -->
+    <mat-tab-group class="custom-tabs" animationDuration="0ms">
+
+        <!-- TAB 1: CONTROLS -->
+        <mat-tab label="Overview">
+            <div class="tab-content">
+                <div class="status-section" [ngClass]="table.status">
+                    <label>STATUS</label>
+                    <div class="status-text">{{ table.status | uppercase }}</div>
+
+                    <!-- Session Start Time Display -->
+                    <div class="start-time-badge"
+                        *ngIf="(table.status === 'running' || table.status === 'paused') && table.startTime">
+                        <mat-icon>schedule</mat-icon>
+                        <span>Started: {{ table.startTime | date:'shortTime' }}</span>
+                        <div class="full-date">{{ table.startTime | date:'mediumDate' }}</div>
+                    </div>
+
+                    <!-- Paused Indicator -->
+                    <div class="paused-badge" *ngIf="table.status === 'paused'">
+                        <mat-icon>pause_circle</mat-icon>
+                        <span>Session Paused</span>
+                    </div>
+                </div>
+
+                <!-- Price Control & PS5 Settings -->
+                <div class="rate-control-section" *ngIf="table.type !== 'cafe'">
+                    <!-- PS5 Player Count -->
+                    <div class="ps5-settings" *ngIf="table.type === 'ps5'">
+                        <label>PLAYERS</label>
+                        <div class="player-toggle">
+                            <button mat-stroked-button [class.active]="playerCount === 1" (click)="setPs5Players(1)">1
+                                Player</button>
+                            <button mat-stroked-button [class.active]="playerCount > 1" (click)="setPs5Players(2)">2+
+                                Players</button>
+                        </div>
+                    </div>
+
+                    <label>HOURLY RATE (₹)</label>
+
+                    <!-- Editable Rate for all non-cafe types (Pool, Snooker, PS5) -->
+                    <div class="rate-input-wrapper">
+                        <!-- Editable Input populated with Smart Default -->
+                        <input type="number" [(ngModel)]="customRate" (ngModelChange)="updateRate()" min="0"
+                            class="rate-input">
+                    </div>
+                    <div class="rate-note">
+                        * Rate set based on time & players (Editable)
+                    </div>
+                </div>
+
+                <!-- Customer Selection Section -->
+                <div class="customer-section" style="position: relative;">
+                    <!-- Loading Overlay -->
+                    <div class="loading-overlay" *ngIf="isLoadingCustomer"
+                        style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.7); z-index: 10; display: flex; justify-content: center; align-items: center; border-radius: 8px;">
+                        <mat-spinner diameter="30"></mat-spinner>
+                    </div>
+
+                    <label>CUSTOMER</label>
+                    <!-- DEBUG: Remove after fixing -->
+                    <!-- <div style="font-size: 10px; color: yellow;">Selected: {{ selectedCustomer?.name }} ({{ selectedCustomer ? 'YES' : 'NO' }})</div> -->
+
+                    <!-- View Mode: No Customer Selected -->
+                    <div class="customer-search-placeholder" *ngIf="!selectedCustomer">
+
+                        <div class="assign-prompt" *ngIf="!selectedCustomer">
+                            <span class="muted-text">No customer assigned</span>
+                            <button mat-stroked-button color="primary" class="assign-btn"
+                                (click)="openCustomerDialog()">
+                                <mat-icon>person_add</mat-icon> ASSIGN CUSTOMER
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- View Mode: Customer Selected -->
+                    <div class="selected-customer" *ngIf="selectedCustomer">
+                        <mat-icon class="cust-icon">person</mat-icon>
+                        <div class="cust-details">
+                            <div class="name-row">
+                                <span class="name">{{ selectedCustomer.name }}</span>
+                                <span class="vip-badge" *ngIf="selectedCustomer.totalVisits > 10">VIP</span>
+                            </div>
+                            <span class="phone">{{ selectedCustomer.whatsapp }}</span>
+                            <div class="cust-stats">
+                                <span><mat-icon inline>history</mat-icon> {{ selectedCustomer.totalVisits }}
+                                    visits</span>
+                                <span><mat-icon inline>currency_rupee</mat-icon> {{ selectedCustomer.totalSpend
+                                    }}</span>
+                                <span><mat-icon inline>stars</mat-icon> {{ selectedCustomer.points }} pts</span>
+                            </div>
+                        </div>
+                        <button mat-icon-button color="warn" (click)="clearCustomer()">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    </div>
+
+                    <!-- Loyalty Alert in Main View -->
+                    <div class="loyalty-alert"
+                        *ngIf="selectedCustomer && availableRewards.length > 0 && table.status !== 'free'">
+                        <mat-icon>stars</mat-icon>
+                        <span><strong>Reward Available:</strong> {{ availableRewards[0].description }}</span>
+                    </div>
+
+
+                </div>
+
+                <div class="actions">
+                    <button mat-flat-button color="primary" class="action-btn start-btn" *ngIf="table.status === 'free'"
+                        (click)="startSession()">
+                        <mat-icon>play_arrow</mat-icon> START SESSION
+                    </button>
+
+                    <button mat-stroked-button color="primary" class="action-btn pause-btn"
+                        *ngIf="table.status === 'running'" (click)="pauseSession()">
+                        <mat-icon>pause</mat-icon> PAUSE
+                    </button>
+
+                    <button mat-flat-button color="primary" class="action-btn resume-btn"
+                        *ngIf="table.status === 'paused'" (click)="resumeSession()">
+                        <mat-icon>play_circle</mat-icon> RESUME
+                    </button>
+
+                    <button mat-flat-button color="warn" class="action-btn stop-btn"
+                        *ngIf="table.status === 'running' || table.status === 'paused'" (click)="stopSession()">
+                        <mat-icon>stop</mat-icon> STOP SESSION
+                    </button>
+
+                    <button mat-stroked-button class="action-btn move-btn"
+                        *ngIf="table.status === 'running' || table.status === 'paused'" (click)="openMoveTableDialog()">
+                        <mat-icon>compare_arrows</mat-icon> SHIFT TABLE
+                    </button>
+                </div>
+
+                <div class="bill-summary">
+                    <h3>Current Session Bill</h3>
+
+                    <div class="bill-row">
+                        <span>Café Orders</span>
+                        <span>₹{{ orderTotal }}</span>
+                    </div>
+                    <div class="bill-row" *ngIf="hourlyRate > 0">
+                        <span>Rate</span>
+                        <span>₹{{ hourlyRate }}/hr</span>
+                    </div>
+                </div>
+
+                <div class="order-list">
+                    <h3>Current Orders</h3>
+                    <div *ngIf="currentOrders.length === 0" class="empty-text">No items added.</div>
+                    <div class="order-item" *ngFor="let order of currentOrders">
+                        <div class="order-info">
+                            <span class="order-name">{{ order.menuItem.name }} (x{{ order.quantity }})</span>
+                        </div>
+                        <div class="order-actions">
+                            <button mat-icon-button color="warn" (click)="removeFromOrder(order)">
+                                <mat-icon>remove</mat-icon>
+                            </button>
+                            <button mat-icon-button color="primary" (click)="addToOrder(order.menuItem)">
+                                <mat-icon>add</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </mat-tab>
+
+        <!-- TAB 2: MENU -->
+        <mat-tab label="Menu">
+            <div class="tab-content menu-list">
+                <!-- Search Bar -->
+                <div class="search-bar">
+                    <mat-icon>search</mat-icon>
+                    <input type="text" placeholder="Search menu..." [(ngModel)]="searchQuery">
+                    <button mat-icon-button *ngIf="searchQuery" (click)="searchQuery = ''">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </div>
+
+                <mat-list>
+                    <mat-list-item *ngFor="let item of filteredMenuItems">
+                        <span matListItemTitle>{{ item.name }}</span>
+                        <span matListItemLine>
+                            ₹{{ item.price }}
+                        </span>
+                        <button mat-icon-button matListItemMeta (click)="addToOrder(item)"
+                            [disabled]="getStock(item) <= 0">
+                            <mat-icon>add_circle</mat-icon>
+                        </button>
+                    </mat-list-item>
+                </mat-list>
+
+                <div *ngIf="filteredMenuItems.length === 0" class="empty-text search-empty">
+                    No items found.
+                </div>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</div>

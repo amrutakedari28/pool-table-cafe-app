@@ -1,0 +1,48 @@
+.inventory-container {
+    padding: 20px;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background-color: #0f172a;
+    /* Match App Background */
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 24px;
+}
+
+table {
+    width: 100%;
+    background: #1e1e24;
+    /* Card Background */
+}
+
+/* MDC Table Overrides */
+.mat-mdc-header-cell {
+    background: #2a2a2a !important;
+    color: #aaa !important;
+    font-weight: bold;
+}
+
+.mat-mdc-cell {
+    color: #eee !important;
+    border-bottom-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.low-stock {
+    color: #f4511e !important;
+    font-weight: bold;
+}
+
+.restock-btn {
+    margin-left: 8px;
+}

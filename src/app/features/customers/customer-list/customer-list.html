@@ -1,0 +1,90 @@
+<div class="customer-list-container">
+    <div class="header">
+        <h1>Customers</h1>
+        <div class="header-actions">
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <mat-icon>search</mat-icon>
+                <input type="text" placeholder="Search customers..." [(ngModel)]="searchQuery"
+                    (ngModelChange)="onSearchInput($event)">
+                <button mat-icon-button *ngIf="searchQuery" (click)="clearSearch()">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+
+            <button mat-flat-button color="primary" (click)="openAddCustomerDialog()">
+                <mat-icon>person_add</mat-icon> NEW CUSTOMER
+            </button>
+        </div>
+    </div>
+
+    <div class="table-container mat-elevation-z8">
+        <table mat-table [dataSource]="filteredCustomers">
+
+            <!-- Name Column -->
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef> Name </th>
+                <td mat-cell *matCellDef="let element">
+                    <div style="font-weight: 500;">{{element.name}}</div>
+                    <span class="vip-badge-small" *ngIf="element.totalVisits > 10">VIP</span>
+                </td>
+            </ng-container>
+
+            <!-- Phone Column -->
+            <ng-container matColumnDef="phone">
+                <th mat-header-cell *matHeaderCellDef> Phone </th>
+                <td mat-cell *matCellDef="let element"> {{element.whatsapp}} </td>
+            </ng-container>
+
+            <!-- Visits Column -->
+            <ng-container matColumnDef="visits">
+                <th mat-header-cell *matHeaderCellDef> Visits </th>
+                <td mat-cell *matCellDef="let element"> {{element.totalVisits}} </td>
+            </ng-container>
+
+            <!-- Spend Column -->
+            <ng-container matColumnDef="spend">
+                <th mat-header-cell *matHeaderCellDef> Spend </th>
+                <td mat-cell *matCellDef="let element"> ₹{{element.totalSpend}} </td>
+            </ng-container>
+
+            <!-- Points Column -->
+            <ng-container matColumnDef="points">
+                <th mat-header-cell *matHeaderCellDef> Points </th>
+                <td mat-cell *matCellDef="let element">
+                    <div class="points-badge">
+                        <mat-icon inline>stars</mat-icon> {{element.points}}
+                    </div>
+                </td>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef> Actions </th>
+                <td mat-cell *matCellDef="let element">
+                    <div class="action-buttons">
+                        <button mat-icon-button color="primary" matTooltip="Edit Customer"
+                            (click)="editCustomer(element)">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                        <button mat-icon-button color="primary" matTooltip="View History"
+                            (click)="viewHistory(element)">
+                            <mat-icon>history</mat-icon>
+                        </button>
+                        <button mat-icon-button color="warn" matTooltip="Delete Customer"
+                            (click)="deleteCustomer(element)">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <!-- Loading / Empty States -->
+        <div *ngIf="isLoading" class="state-msg">Loading...</div>
+        <div *ngIf="!isLoading && filteredCustomers.length === 0" class="state-msg">No customers found.</div>
+    </div>
+</div>

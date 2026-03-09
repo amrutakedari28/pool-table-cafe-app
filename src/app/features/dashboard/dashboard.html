@@ -1,0 +1,41 @@
+<mat-sidenav-container class="dashboard-container">
+    <button mat-mini-fab color="warn" class="seed-btn" (click)="seedDatabase()" matTooltip="Reset Layout">
+        <mat-icon>refresh</mat-icon>
+    </button>
+    <mat-sidenav #sidenav position="end" mode="over" class="table-sidenav">
+        <app-table-details [table]="selectedTable" (closePanel)="sidenav.close()"></app-table-details>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+        <div class="floor-container four-column-layout">
+            <!-- Col 1: Snooker -->
+            <div class="column">
+                <app-table-node *ngFor="let table of snookerColumn" [node]="table"
+                    (click)="onTableClick(table)"></app-table-node>
+            </div>
+
+            <!-- Col 2: Pool Left -->
+            <div class="column">
+                <app-table-node *ngFor="let table of poolLeftColumn" [node]="table"
+                    (click)="onTableClick(table)"></app-table-node>
+            </div>
+
+            <!-- Col 3: Pool Right -->
+            <div class="column">
+                <app-table-node *ngFor="let table of poolRightColumn" [node]="table"
+                    (click)="onTableClick(table)"></app-table-node>
+            </div>
+
+            <!-- Col 4: Misc (PS5 + Cafe) -->
+            <div class="column">
+                <app-table-node *ngFor="let table of ps5Column" [node]="table"
+                    (click)="onTableClick(table)"></app-table-node>
+
+                <div class="cafe-grid-container">
+                    <app-table-node *ngFor="let table of cafeColumn" [node]="table"
+                        (click)="onTableClick(table)"></app-table-node>
+                </div>
+            </div>
+        </div>
+    </mat-sidenav-content>
+</mat-sidenav-container>

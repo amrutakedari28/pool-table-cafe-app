@@ -1,0 +1,28 @@
+<h2 mat-dialog-title>Move Session to Table</h2>
+
+<mat-dialog-content>
+    <div *ngIf="freeTables.length === 0" class="no-tables">
+        <p>No free tables available.</p>
+    </div>
+
+    <div class="table-list" *ngIf="freeTables.length > 0">
+        <div class="table-item" *ngFor="let table of freeTables" [class.selected]="selectedTable === table"
+            (click)="selectTable(table)" [style.background]="selectedTable === table ? '#e3f2fd' : ''">
+
+            <div class="table-info">
+                <div class="table-name">{{ table.name }}</div>
+                <div class="table-type">{{ table.type }}</div>
+            </div>
+
+            <mat-icon *ngIf="selectedTable === table" color="primary">check_circle</mat-icon>
+            <mat-icon *ngIf="selectedTable !== table" style="color: #ccc;">radio_button_unchecked</mat-icon>
+        </div>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-flat-button color="primary" [disabled]="!selectedTable" (click)="confirmMove()">
+        Confirm Move
+    </button>
+</mat-dialog-actions>

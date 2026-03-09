@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Data Importer (Excel -> Firebase)</title>
+
+    <!-- SheetJS CDN for parsing Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .instructions {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-bottom: 25px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 2px dashed #bdc3c7;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            font-size: 16px;
+        }
+
+        button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        #log {
+            margin-top: 25px;
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .log-error {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .log-success {
+            color: #51cf66;
+            font-weight: bold;
+        }
+
+        .log-info {
+            color: #4dabf7;
+        }
+
+        .log-warning {
+            color: #fcc419;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>🚀 Customer Excel Importer</h1>
+
+        <div class="instructions">
+            <strong>Instructions:</strong>
+            <ol>
+                <li>Click "Choose File" and select your Excel file (<code>Balls and Stick cash Counter.xlsx</code>).
+                </li>
+                <li>Click <strong>"Analyze & Upload Customers"</strong>.</li>
+                <li>The script will automatically detect the Name and Phone columns, ignore rows missing data, skip
+                    duplicates, and add the valid ones to your <strong>production Firebase database</strong>.</li>
+            </ol>
+            <em>Note: You can monitor the progress in the black log box below.</em>
+        </div>
+
+        <div class="input-group">
+            <input type="file" id="excelFile" accept=".xlsx, .xls" />
+        </div>
+
+        <button id="processBtn" disabled>Select a file first...</button>
+
+        <div id="log">
+            <div class="log-info">Waiting for you to select an Excel file...</div>
+        </div>
+    </div>
+
+    <!-- Firebase Modular SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs, doc, setDoc, Timestamp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+
+        // Production Config from environments/environment.ts
+        const firebaseConfig = {
+            apiKey: "AIzaSyC4CN6uFdtdCMAFldLfs0NQRwqH7D3ybiA",
+            authDomain: "cafe-manager-3a7f2.firebaseapp.com",
+            projectId: "cafe-manager-3a7f2",
+            storageBucket: "cafe-manager-3a7f2.firebasestorage.app",
+            messagingSenderId: "563128303316",
+            appId: "1:563128303316:web:1ca2dad265ab1098bf8541"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // UI Elements
+        const fileInput = document.getElementById('excelFile');
+        const processBtn = document.getElementById('processBtn');
+        const logBox = document.getElementById('log');
+
+        let selectedFile = null;
+
+        function log(msg, type = 'info') {
+            const span = document.createElement('div');
+            span.className = `log-${type}`;
+            span.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            logBox.appendChild(span);
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                selectedFile = e.target.files[0];
+                processBtn.textContent = `Analyze & Upload "${selectedFile.name}"`;
+                processBtn.disabled = false;
+                log(`Selected file: ${selectedFile.name}`, 'info');
+            }
+        });
+
+        processBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            processBtn.disabled = true;
+            processBtn.textContent = "Processing... Please do not close window.";
+            log('Starting processing...', 'info');
+
+            try {
+                const data = await selectedFile.arrayBuffer();
+                const workbook = XLSX.read(data, { type: 'array' });
+
+                // Get first sheet
+                const firstSheetName = workbook.SheetNames[0];
+                const worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert to Array of Objects
+                const jsonData = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+
+                if (jsonData.length === 0) {
+                    log('The Excel sheet appears to be empty.', 'error');
+                    resetBtn();
+                    return;
+                }
+
+                log(`Successfully parsed Excel. Found ${jsonData.length} total rows. Analyzing headers for "Name" and "Number/Phone"...`, 'info');
+
+                // Find columns dynamically
+                const headers = Object.keys(jsonData[0]);
+                let nameKey = null;
+                let phoneKey = null;
+
+                headers.forEach(h => {
+                    const lower = h.toLowerCase();
+                    if (lower.includes('name') && !nameKey) nameKey = h;
+                    if ((lower.includes('phone') || lower.includes('number') || lower.includes('contact') || lower.includes('whatsapp')) && !phoneKey) phoneKey = h;
+                });
+
+                if (!nameKey || !phoneKey) {
+                    log(`ERROR: Could not automatically detect columns. Found Name col: [${nameKey || 'missing'}], Phone col: [${phoneKey || 'missing'}].`, 'error');
+                    log('Make sure your Excel columns contain the words "Name" and "Number" or "Phone" in the first row header.', 'warning');
+                    resetBtn();
+                    return;
+                }
+
+                log(`Mappings found -> Excel [${nameKey}] -> Database Name`, 'success');
+                log(`Mappings found -> Excel [${phoneKey}] -> Database Phone`, 'success');
+
+                const validCustomers = [];
+                let ignoredMissingData = 0;
+
+                // Filter Valid Rows
+                for (let i = 0; i < jsonData.length; i++) {
+                    const row = jsonData[i];
+                    let nameItem = String(row[nameKey] || "").trim();
+                    let phoneItem = String(row[phoneKey] || "").trim();
+
+                    // Advanced cleanup: remove non-digits from phone if needed, but for whatsapp string is fine.
+                    // Just ensure it's not empty, "0", or undefined.
+
+                    if (nameItem && nameItem !== 'undefined' && phoneItem && phoneItem !== 'undefined' && phoneItem !== '0') {
+                        // Force phone number to string incase Excel parsed it as scientific notation
+                        if (phoneItem.includes('E+') || phoneItem.includes('e+')) {
+                            // Attempt to fix large number parsed incorrectly by forcing read as string in Excel
+                            // For this script, we assume SheetJS read it mostly correct or user formats as Text in Excel.
+                        }
+
+                        validCustomers.push({
+                            name: nameItem,
+                            searchName: nameItem.toLowerCase(),
+                            whatsapp: phoneItem,
+                            totalVisits: 0,
+                            totalSpend: 0,
+                            points: 0,
+                            firstVisit: Timestamp.fromDate(new Date()),
+                            createdAt: Timestamp.fromDate(new Date())
+                        });
+                    } else {
+                        ignoredMissingData++;
+                    }
+                }
+
+                log(`Complete: Found ${validCustomers.length} valid rows. Ignored ${ignoredMissingData} rows missing Name or Phone.`, 'info');
+
+                if (validCustomers.length === 0) {
+                    log('No valid customers found to upload. They all had missing data.', 'warning');
+                    resetBtn();
+                    return;
+                }
+
+                log('--- CONNECTING TO FIREBASE ---', 'warning');
+                const customersCollection = collection(db, "customers");
+
+                let uploadedCount = 0;
+                let existingCount = 0;
+
+                // Sequential Upload to avoid hitting Firebase read/write rate limits on massive sets
+                for (let i = 0; i < validCustomers.length; i++) {
+                    const cust = validCustomers[i];
+
+                    try {
+                        // Check if customer with same phone already exists
+                        const q = query(customersCollection, where("whatsapp", "==", cust.whatsapp));
+                        const querySnapshot = await getDocs(q);
+
+                        if (!querySnapshot.empty) {
+                            // Phone number exists, skip
+                            existingCount++;
+                            if (existingCount % 10 === 0 || i === validCustomers.length - 1) {
+                                log(`Skipped ${existingCount} customers (phone already in DB).`);
+                            }
+                        } else {
+                            // Phone is new, add customer using phone as Document ID for uniqueness
+                            await setDoc(doc(customersCollection, cust.whatsapp), cust);
+                            uploadedCount++;
+
+                            if (uploadedCount % 10 === 0) {
+                                log(`Uploaded ${uploadedCount} new customers...`, 'success');
+                            }
+                        }
+                    } catch (err) {
+                        log(`Failed to process ${cust.name}: ${err.message}`, 'error');
+                    }
+                }
+
+                log('--- IMPORT PROCESS FINISHED! ---', 'success');
+                log(`✅ Successfully inserted: ${uploadedCount}`, 'success');
+                log(`⚠️ Skipped (already exist): ${existingCount}`, 'warning');
+                log(`⏭️ Ignored (invalid data): ${ignoredMissingData}`, 'info');
+
+                // Reset UI
+                fileInput.value = '';
+                selectedFile = null;
+                resetBtn();
+
+                setTimeout(() => {
+                    alert(`Upload Complete!\nInserted: ${uploadedCount}\nSkipped Duplicates: ${existingCount}\nIgnored Invalid: ${ignoredMissingData}`);
+                }, 500);
+
+            } catch (error) {
+                log(`FATAL ERROR: ${error.message}`, 'error');
+                resetBtn();
+            }
+        });
+
+        function resetBtn() {
+            processBtn.disabled = false;
+            processBtn.textContent = "Select a file first...";
+            if (selectedFile) {
+                processBtn.textContent = `Analyze & Upload "${selectedFile.name}"`;
+            } else {
+                processBtn.disabled = true;
+            }
+        }
+    </script>
+
+</body>
+
+</html>

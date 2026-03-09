@@ -1,0 +1,85 @@
+.app-header {
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    height: 70px;
+    background-color: #1a1a1a;
+    /* Dark background for contrast */
+    color: white;
+    gap: 40px;
+    /* Space between Brand and Nav */
+}
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    height: 50px;
+    width: auto;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app-title {
+    font-family: 'Outfit', 'Segoe UI', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    /* Distinct Gold/Accent Color */
+    color: #FFD700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-container {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Base Tab Style */
+.nav-container a[mat-button],
+.nav-container button[mat-button] {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #aaaaaa;
+    /* Unselected color */
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    padding: 0 16px;
+    height: 40px;
+    line-height: 40px;
+}
+
+.nav-container mat-icon {
+    margin-right: 8px;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+/* Hover State */
+.nav-container a[mat-button]:hover,
+.nav-container button[mat-button]:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+/* Active Tab State */
+.active-tab {
+    background-color: rgba(255, 215, 0, 0.15) !important;
+    /* Gold tint background */
+    color: #FFD700 !important;
+    /* Gold text */
+    font-weight: 700 !important;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+/* Special styling for QR button if needed, or keep same as tabs */
+.qr-button {
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+}

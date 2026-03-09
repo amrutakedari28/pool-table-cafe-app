@@ -1,0 +1,122 @@
+:host {
+    display: block;
+    padding: 24px;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.history-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Profile Header */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    color: white;
+}
+
+.profile-info h1 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.sub-info {
+    color: #aaa;
+    font-size: 0.9rem;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.dot {
+    font-size: 1.5em;
+    line-height: 0.5;
+}
+
+/* Stats Row */
+.stats-row {
+    margin-left: auto;
+    display: flex;
+    gap: 24px;
+}
+
+.stat-item {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 20px;
+    border-radius: 8px;
+    min-width: 80px;
+}
+
+.stat-item .val {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.stat-item .lbl {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-item.points .val {
+    color: #FFD700;
+}
+
+/* Table */
+.history-table-wrapper {
+    background: #1e1e24;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 16px;
+}
+
+.history-table-wrapper h3 {
+    margin: 0 0 16px 16px;
+    color: #fff;
+}
+
+table {
+    width: 100%;
+    background: transparent;
+}
+
+/* MDC Table Overrides */
+.mat-mdc-header-cell {
+    background: #2a2a2a !important;
+    color: #aaa !important;
+    font-weight: bold;
+}
+
+.mat-mdc-cell,
+.mat-mdc-footer-cell {
+    color: #eee !important;
+    border-bottom-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Fallback */
+th.mat-header-cell {
+    background: #2a2a2a;
+    color: #aaa;
+    font-weight: bold;
+}
+
+td.mat-cell {
+    color: #eee;
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.empty-msg,
+.error-msg {
+    text-align: center;
+    padding: 40px;
+    color: #888;
+}

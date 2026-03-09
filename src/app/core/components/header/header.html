@@ -1,0 +1,31 @@
+<mat-toolbar color="primary" class="app-header">
+    <div class="brand-container">
+        <img src="logo.png" alt="Logo" class="logo" />
+        <span class="app-title">Balls & Sticks</span>
+    </div>
+
+    <nav class="nav-container">
+        <a mat-button routerLink="/dashboard" routerLinkActive="active-tab" [routerLinkActiveOptions]="{exact: true}">
+            <mat-icon>home</mat-icon> DASHBOARD
+        </a>
+
+        <button mat-button (click)="openQR()" class="qr-button">
+            <mat-icon>qr_code</mat-icon> COMMON QR
+        </button>
+
+        <a mat-tab-link routerLink="/customers" routerLinkActive="active">
+            <mat-icon>people</mat-icon> CUSTOMERS
+        </a>
+        <!-- Hidden for now
+        <a mat-tab-link routerLink="/inventory" routerLinkActive="active">
+            <mat-icon>inventory</mat-icon> INVENTORY
+        </a>
+        <a mat-tab-link routerLink="/expenses" routerLinkActive="active">
+            <mat-icon>receipt_long</mat-icon> EXPENSES
+        </a>
+        -->
+        <a mat-tab-link routerLink="/reports" routerLinkActive="active">
+            <mat-icon>assessment</mat-icon> REPORTS
+        </a>
+    </nav>
+</mat-toolbar>

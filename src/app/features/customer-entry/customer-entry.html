@@ -1,0 +1,53 @@
+<div class="entry-container">
+    <mat-card class="entry-card">
+        <mat-card-header>
+            <mat-card-title>Join Our Loyalty Program</mat-card-title>
+            <mat-card-subtitle>Enter your details to track visits & earn rewards!</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+            <div class="form-field">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Phone Number (WhatsApp)</mat-label>
+                    
+                    <input matInput type="tel" [(ngModel)]="phone" required #phoneInput="ngModel">
+                    <mat-icon matSuffix>phone</mat-icon>
+                </mat-form-field>
+            </div>
+
+            <div class="form-field">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Name (Optional)</mat-label>
+                    <input matInput type="text" [(ngModel)]="name" placeholder="John Doe">
+                    <mat-icon matSuffix>person</mat-icon>
+                </mat-form-field>
+            </div>
+
+            <div class="form-field">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email (Optional)</mat-label>
+                    <input matInput type="email" [(ngModel)]="email" placeholder="john@example.com">
+                    <mat-icon matSuffix>email</mat-icon>
+                </mat-form-field>
+            </div>
+
+            <div class="message success" *ngIf="successMessage">
+                <mat-icon>check_circle</mat-icon> {{ successMessage }}
+            </div>
+
+            <div class="message error" *ngIf="errorMessage">
+                <mat-icon>error</mat-icon> {{ errorMessage }}
+            </div>
+
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+            <button mat-flat-button color="primary" (click)="submit()" [disabled]="isSubmitting">
+                <span *ngIf="!isSubmitting">Join Now</span>
+                <span *ngIf="isSubmitting">Processing...</span>
+            </button>
+
+            
+        </mat-card-actions>
+    </mat-card>
+</div>

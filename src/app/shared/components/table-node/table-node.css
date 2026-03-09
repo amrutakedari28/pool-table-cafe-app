@@ -1,0 +1,234 @@
+:host {
+  display: block;
+}
+
+.node-card {
+  position: relative;
+  background: rgba(30, 41, 59, 0.8);
+  /* Dark slate */
+  border: 2px solid transparent;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+  font-family: 'Roboto', sans-serif;
+}
+
+.node-card:active {
+  transform: scale(0.98);
+}
+
+/* Status Colors */
+.status-free {
+  border-color: #10b981;
+  /* Emerald 500 */
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.status-running {
+  border-color: #ef4444;
+  /* Red 500 */
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+.status-booked {
+  border-color: #f59e0b;
+  /* Amber 500 */
+}
+
+/* Text glow for running tables */
+.status-running .name {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/* Dimensions per Type */
+/* Dimensions per Type - LANDSCAPE MODE */
+.type-snooker {
+  width: 240px;
+  height: 140px;
+  background: linear-gradient(135deg, #064e3b 0%, #1e293b 100%);
+}
+
+.type-pool {
+  width: 200px;
+  height: 120px;
+  background: linear-gradient(135deg, #1e40af 0%, #1e293b 100%);
+}
+
+.type-ps5 {
+  width: 100px;
+  height: 100px;
+  /* Square */
+  background: linear-gradient(135deg, #4c1d95 0%, #1e293b 100%);
+  border-radius: 16px;
+}
+
+.type-cafe {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+
+  /* Double Ring Effect */
+  background: #1e293b;
+  /* Dark Center */
+  border: 4px solid #1e293b;
+  /* Gap between rings */
+  outline: 2px solid #10b981;
+  /* Default Free Color Ring */
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3), inset 0 0 10px rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px;
+  /* Spacing for outline */
+}
+
+/* Status Colors for Cafe Rings */
+.type-cafe.status-free {
+  outline-color: #10b981;
+  /* Emerald */
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+.type-cafe.status-running {
+  outline-color: #ef4444;
+  /* Red */
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+.type-cafe .icon-area {
+  font-size: 1.5rem;
+}
+
+/* Rotate Text for Snooker and Pool */
+/* Text Styling */
+.type-snooker .content,
+.type-pool .content,
+.type-ps5 .content {
+  /* No rotation - Horizontal text as per latest requirement */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  text-align: center;
+  z-index: 10;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.customer-name {
+  font-size: 0.8rem;
+  opacity: 0.85;
+  margin-bottom: 4px;
+  max-width: 90%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timer {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.type-cafe .customer-name {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.9;
+  margin-top: 2px;
+  line-height: 1.1;
+  max-width: 70px;
+  /* fit inside an 80px circle */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.type-cafe .name {
+  font-size: 1.2rem;
+  margin: 0;
+  line-height: 1;
+  /* prevent extra spacing */
+}
+
+.type-cafe .icon-area {
+  display: none;
+}
+
+.node-card:hover {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Fill Animation */
+.progress-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.2);
+  /* Subtle light fill */
+  transition: height 1s linear;
+  z-index: 1;
+}
+
+/* Ensure content stays on top of fill */
+.content {
+  position: relative;
+  z-index: 10;
+}
+
+/* Overtime Dots Container */
+.dots-container {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+  /* Space between dots */
+  z-index: 20;
+}
+
+/* Overtime Dot */
+.overtime-dot {
+  width: 12px;
+  height: 12px;
+  background-color: #f97316;
+  /* Orange */
+  border-radius: 50%;
+  box-shadow: 0 0 8px #f97316;
+  animation: pulse-dot 1s infinite;
+}
+
+@keyframes pulse-dot {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

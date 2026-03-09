@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wipe Bad Customers</title>
+</head>
+
+<body style="font-family: sans-serif; padding: 20px;">
+    <h2>Wiping Customers... Please check console</h2>
+    <div id="log"
+        style="background: black; color: green; padding: 10px; font-family: monospace; height: 300px; overflow-y: auto;">
+        Waiting...</div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+        import { getFirestore, collection, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC4CN6uFdtdCMAFldLfs0NQRwqH7D3ybiA",
+            authDomain: "cafe-manager-3a7f2.firebaseapp.com",
+            projectId: "cafe-manager-3a7f2",
+            storageBucket: "cafe-manager-3a7f2.firebasestorage.app",
+            messagingSenderId: "563128303316",
+            appId: "1:563128303316:web:1ca2dad265ab1098bf8541"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const logBox = document.getElementById('log');
+
+        function log(msg) {
+            logBox.innerHTML += `<div>${msg}</div>`;
+        }
+
+        async function wipe() {
+            log("Fetching customers...");
+            const snapshot = await getDocs(collection(db, "customers"));
+            log(`Found ${snapshot.size} customers. Deleting...`);
+
+            let count = 0;
+            for (const document of snapshot.docs) {
+                await deleteDoc(doc(db, "customers", document.id));
+                count++;
+                if (count % 10 === 0) log(`Deleted ${count}...`);
+            }
+            log(`<b>Done! Deleted ${count} customers.</b>`);
+            log(`You can now close this window and run import_customers.html again.`);
+        }
+
+        wipe();
+    </script>
+</body>
+
+</html>

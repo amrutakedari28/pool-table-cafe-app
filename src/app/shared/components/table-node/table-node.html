@@ -1,0 +1,21 @@
+<div class="node-card" [ngClass]="['type-' + node.type, 'status-' + node.status]">
+  <div class="glow-effect"></div>
+
+  <!-- Fill Animation Background -->
+  <div class="progress-fill" [style.height.%]="fillPercentage" *ngIf="node.status === 'running'"></div>
+
+  <!-- Overtime Dots -->
+  <div class="dots-container" *ngIf="elapsedHours.length > 0 && node.status === 'running'">
+    <div class="overtime-dot" *ngFor="let h of elapsedHours"></div>
+  </div>
+
+  <div class="content">
+    <div class="icon-area" *ngIf="node.type !== 'cafe'">
+      <span *ngIf="node.type === 'ps5'">🎮</span>
+    </div>
+    <div class="name" *ngIf="node.type !== 'cafe'">{{ node.name }}</div>
+    <div class="name" *ngIf="node.type === 'cafe'">{{ tableInitials }}</div>
+    <div class="customer-name" *ngIf="node.customerName">{{ node.customerName }}</div>
+    <div class="timer" *ngIf="node.status === 'running'">{{ elapsedTime }}</div>
+  </div>
+</div>

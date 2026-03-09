@@ -1,0 +1,59 @@
+.full-width {
+    width: 100%;
+}
+
+.search-results {
+    margin-top: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.customer-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #1e293b;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: 1px solid #334155;
+}
+
+.customer-item:hover {
+    background: #334155;
+}
+
+.cust-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.cust-name {
+    font-weight: bold;
+    color: #e2e8f0;
+}
+
+.cust-phone {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.no-results {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+}
+
+.new-customer-form h3 {
+    margin-top: 0;
+    color: #e2e8f0;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}

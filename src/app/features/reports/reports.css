@@ -1,0 +1,171 @@
+.reports-container {
+    height: 100vh;
+    background-color: #0f172a;
+    color: white;
+    padding: 24px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px;
+    border-radius: 8px;
+}
+
+/* Material Datepicker Overrides for Dark Theme */
+::ng-deep .mat-mdc-form-field-flex {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+::ng-deep .mat-mdc-form-field-input-control {
+    color: white !important;
+    font-weight: bold !important;
+}
+
+::ng-deep .mat-date-range-input-separator {
+    color: white !important;
+}
+
+::ng-deep .mat-mdc-input-element::placeholder {
+    color: rgba(255, 255, 255, 0.8) !important;
+    opacity: 1 !important;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+::ng-deep .mat-datepicker-toggle {
+    color: white !important;
+    opacity: 0.8;
+}
+
+/* Calendar Popup Styles */
+::ng-deep .mat-datepicker-content {
+    background-color: #1e293b !important;
+    color: white !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+::ng-deep .mat-calendar-body-label {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+::ng-deep .mat-calendar-table-header th {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+::ng-deep .mat-calendar-body-cell-content {
+    color: white !important;
+    border-color: transparent !important;
+}
+
+::ng-deep .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover>.mat-calendar-body-cell-content:not(.mat-calendar-body-selected) {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.date-badge {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.summary-card {
+    background: #1e293b;
+    color: white;
+}
+
+.summary-card.total {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.card-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 8px;
+}
+
+.card-value {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.transactions-list h3 {
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+}
+
+.table-wrapper {
+    background: #1e293b;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Force Material Table Styles */
+::ng-deep .mat-mdc-table {
+    background: transparent !important;
+}
+
+::ng-deep .mat-mdc-header-cell {
+    color: #fbbf24 !important;
+    /* Amber for headers */
+    font-size: 1.1rem !important;
+    font-weight: 900 !important;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2) !important;
+    padding: 16px !important;
+}
+
+::ng-deep .mat-mdc-cell {
+    color: #ffffff !important;
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 16px !important;
+}
+
+::ng-deep .mat-mdc-row:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.amount-cell {
+    font-weight: bold;
+    color: #34d399 !important;
+    /* Brighter Emerald */
+    font-family: 'Courier Prime', monospace;
+}
+
+.empty-state {
+    padding: 48px;
+    text-align: center;
+    opacity: 0.5;
+    font-style: italic;
+}

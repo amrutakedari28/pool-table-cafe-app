@@ -1,0 +1,112 @@
+.expenses-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: white;
+    /* Assuming dark theme base */
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.header-section h1 {
+    font-size: 2rem;
+    margin: 0;
+    color: #e2e8f0;
+}
+
+.summary-cards {
+    display: flex;
+    gap: 20px;
+}
+
+.summary-card {
+    background: #1e293b;
+    color: white;
+    min-width: 200px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-card .amount {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #f43f5e;
+    /* Rose/Red for expenses */
+    margin-top: 10px;
+}
+
+.content-split {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 32px;
+}
+
+/* Form Styling */
+.form-card {
+    background: #1e293b;
+    color: white;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row mat-form-field {
+    flex: 1;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+/* Table Styling */
+.table-container {
+    background: #1e293b;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+table {
+    width: 100%;
+    background: transparent;
+}
+
+th.mat-header-cell {
+    background: #0f172a;
+    color: #94a3b8;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+td.mat-cell {
+    color: #e2e8f0;
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.amount-cell {
+    font-weight: bold;
+    color: #f43f5e;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .content-split {
+        grid-template-columns: 1fr;
+        /* Stack vertically on smaller screens */
+    }
+}
